@@ -99,6 +99,7 @@ problem4 = [
   [0, 0, 0, 0, 0, 0, 0, 0, 0],
 ]
 target = problem3
+target.each { |row| p row }
 if solve_sudoku(target)
   puts "解けました！"
   target.each { |row| p row }
