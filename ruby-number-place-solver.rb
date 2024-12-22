@@ -52,27 +52,18 @@ def valid?(sudoku, row, col, num)
 end
 
 def print_number_place(target)
-  target.each { |row|
-    row.each_with_index { |n, i|
-      if n == 0
-        n = "_"
-      end
-      if (i % 3) == 0
-        print("|" + n.to_s + " ")
-      end
-      if (i % 3) == 1
-        print(n.to_s + " ")
-      end
-      if (i % 3) == 2
-        print(n.to_s + "")
-        if i == 8
-          print("|")
-          puts ""
-        end
-      end
-    }
-  }
+  target.each do |row|
+    row.each_with_index do |n, i|
+      n = "_" if n == 0
+      print "| " if i % 3 == 0
+      print n.to_s + " "
+      print "|" if i == 8
+    end
+    puts ""
+  end
 end
+
+
 
 problem1 = [
   [0, 0, 0, 0, 0, 0, 6, 0, 0],
