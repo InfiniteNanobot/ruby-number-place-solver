@@ -116,7 +116,7 @@ target = problem3
 print_number_place(target)
 if solve_sudoku(target)
   puts "解けました！"
-  target.each { |row| p row }
+  print_number_place(target)
 else
   puts "解けません"
 end
