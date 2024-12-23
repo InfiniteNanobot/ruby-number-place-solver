@@ -1,26 +1,22 @@
-def solve_sudoku(sudoku)
+def solve_number_place(target)
   # 空いているマスを探す
-  row, col = find_empty_cell(sudoku)
-
-  # 全てのマスが埋まっていれば解けた
+  row, col = find_empty_cell(target)
+  # 全てのマスが埋まっていた場合、解決済み
   return true if row.nil?
 
   # 1から9までの数字を試す
   (1..9).each do |num|
-    if valid?(sudoku, row, col, num)
-      sudoku[row][col] = num
-
-      # 次のマスへ
-      if solve_sudoku(sudoku)
-        return true
-      end
-
-      # バックトラック
-      sudoku[row][col] = 0
+    if valid?(target, row, col, num)
+      # 有効な数字をマスに仮配置
+      target[row][col] = num
+      # 次のマスを解く
+      return true if solve_number_place(target)
+      # 解けなければリセット（バックトラック）
+      target[row][col] = 0
     end
   end
-
-  return false
+  # どの数字も使えない場合はfalse
+  false
 end
 
 # 空いているマスを探す関数
@@ -114,7 +110,7 @@ problem4 = [
 ]
 target = problem1
 print_number_place(target)
-if solve_sudoku(target)
+if solve_number_place(target)
   puts "解けました！"
   print_number_place(target)
 else
