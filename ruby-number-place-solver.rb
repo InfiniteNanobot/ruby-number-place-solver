@@ -52,6 +52,7 @@ def valid?(sudoku, row, col, num)
 end
 
 def print_number_place(target)
+  puts "------------------------"
   target.each_with_index do |row, idx|
     row.each_with_index do |n, i|
       n = "_" if n == 0
