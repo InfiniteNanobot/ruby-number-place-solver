@@ -52,7 +52,7 @@ def valid?(sudoku, row, col, num)
 end
 
 def print_number_place(target)
-  target.each do |row|
+  target.each_with_index do |row, idx|
     row.each_with_index do |n, i|
       n = "_" if n == 0
       print "| " if i % 3 == 0
@@ -60,6 +60,7 @@ def print_number_place(target)
       print "|" if i == 8
     end
     puts ""
+    puts "------------------------" if (idx % 3) == 2
   end
 end
 
@@ -110,7 +111,7 @@ problem4 = [
   [0, 0, 0, 0, 0, 0, 0, 0, 0],
   [0, 0, 0, 0, 0, 0, 0, 0, 0],
 ]
-target = problem3
+target = problem1
 print_number_place(target)
 if solve_sudoku(target)
   puts "解けました！"
