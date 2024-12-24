@@ -19,13 +19,14 @@ def solve_number_place(target)
   false
 end
 
-# 空いているマスを探す関数
 def find_empty_cell(sudoku)
   sudoku.each_with_index do |row, i|
     row.each_with_index do |num, j|
-      return [i, j] if num == 0
+      # 空いているマス（値が0のマス）を返す
+      return [i, j] if num.zero?
     end
   end
+  # 空いているマスがない場合はnilを返す
   nil
 end
 
