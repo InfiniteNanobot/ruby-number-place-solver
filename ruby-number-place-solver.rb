@@ -45,17 +45,17 @@ def valid?(sudoku, row, col, num)
   true
 end
 
-def print_number_place(target)
-  puts "------------------------"
-  target.each_with_index do |row, idx|
+def print_number_place(board)
+  puts "-------------------------"
+  # 見やすく表示
+  board.each_with_index do |row, idx|
     row.each_with_index do |n, i|
-      n = "_" if n == 0
-      print "| " if i % 3 == 0
-      print n.to_s + " "
-      print "|" if i == 8
+      print "| " if i % 3 == 0 # 3マスごとに区切り
+      print n.zero? ? '_ ' : "#{n} "
+      print "|" if i == 8 # 行の終わり
     end
     puts ""
-    puts "------------------------" if (idx % 3) == 2
+    puts "-------------------------" if idx % 3 == 2 # 3行ごとに区切り
   end
 end
 
