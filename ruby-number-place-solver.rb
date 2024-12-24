@@ -30,21 +30,18 @@ def find_empty_cell(sudoku)
   nil
 end
 
-# 数字が有効かチェックする関数
 def valid?(sudoku, row, col, num)
-  # 行と列をチェック
-  (0..8).each do |i|
+  # 行および列に既に同じ数字がないかチェック
+  9.times do |i|
     return false if sudoku[row][i] == num || sudoku[i][col] == num
   end
 
-  # 3x3のブロックをチェック
-  box_row = row / 3
-  box_col = col / 3
-  (box_row * 3).upto(box_row * 3 + 2) do |i|
-    (box_col * 3).upto(box_col * 3 + 2) do |j|
-      return false if sudoku[i][j] == num
-    end
+  # 3x3のブロック内に同じ数字がないかチェック
+  box_row, box_col = row / 3 * 3, col / 3 * 3
+  box_row.upto(box_row + 2) do |i|
+    box_col.upto(box_col + 2) { |j| return false if sudoku[i][j] == num }
   end
+  # 全ての条件を満たす場合はtrueを返す
   true
 end
 
