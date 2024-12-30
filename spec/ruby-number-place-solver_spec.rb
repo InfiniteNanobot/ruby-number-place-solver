@@ -44,6 +44,10 @@ RSpec.describe NumberPlaceSolver do
     it 'returns false for invalid number placement in column' do
       expect(solver.send(:valid?, 5, 4, 3)).to eq(false)
     end
+
+    it 'returns false for invalid number placement in 3x3 block' do
+      expect(solver.send(:valid?, 1, 1, 6)).to eq(false)
+    end
   end
 end
 
