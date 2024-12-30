@@ -49,5 +49,16 @@ RSpec.describe NumberPlaceSolver do
       expect(solver.send(:valid?, 1, 1, 6)).to eq(false)
     end
   end
-end
 
+  describe '#find_empty_cell' do
+    it 'finds an empty cell' do
+      expect(solver.send(:find_empty_cell)).to eq([0, 0])
+    end
+
+    it 'returns nil when no empty cells are left' do
+      full_board = Array.new(9) { Array.new(9, 1) }
+      full_solver = NumberPlaceSolver.new(full_board)
+      expect(full_solver.send(:find_empty_cell)).to be_nil
+    end
+  end
+end
