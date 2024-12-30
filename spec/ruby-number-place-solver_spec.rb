@@ -25,5 +25,11 @@ RSpec.describe NumberPlaceSolver do
       expect(solver.solve).to eq(true)
     end
   end
+
+  describe '#print_board' do
+    it 'prints the board' do
+      expect { solver.print_board }.to output.to_stdout
+    end
+  end
 end
 
