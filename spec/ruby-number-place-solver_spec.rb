@@ -31,5 +31,11 @@ RSpec.describe NumberPlaceSolver do
       expect { solver.print_board }.to output.to_stdout
     end
   end
+
+  describe '#valid?' do
+    it 'returns true for valid number placement' do
+      expect(solver.send(:valid?, 0, 0, 1)).to eq(true)
+    end
+  end
 end
 
