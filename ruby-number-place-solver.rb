@@ -80,9 +80,9 @@ problem2 = [
   [0, 0, 0, 0, 0, 0, 0, 0, 0],
   [4, 0, 0, 1, 0, 0, 7, 0, 0],
   [5, 6, 0, 2, 3, 0, 8, 9, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [7, 0, 0, 4, 0, 0, 2, 0, 0],
-  [8, 9, 0, 5, 6, 0, 3, 4, 0],
+  [0, 0, 0, 0, 0, 0, 6, 0, 0],
+  [7, 0, 0, 4, 0, 0, 2, 5, 0],
+  [8, 9, 0, 5, 6, 0, 3, 4, 7],
 ]
 
 problem3 = [
@@ -121,7 +121,7 @@ problem5 = [
   [0, 0, 0, 0, 0, 0, 0, 0, 0],
 ]
 
-solver = NumberPlaceSolver.new(problem4)
+solver = NumberPlaceSolver.new(problem2)
 solver.print_board
 if solver.solve
   puts "解けました！"
