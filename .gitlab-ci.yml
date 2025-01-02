@@ -26,4 +26,4 @@ unit-test-job1:   # This job runs in the test stage.
     - cd spec/
     - rspec ruby-number-place-solver_spec.rb
   only:
-    - add-cicd-pipeline
+    - main
